@@ -176,3 +176,13 @@ If `ON` build an executable that use `--devmode` with the current source
 directory by default. Configuration is stored in the application directory and
 user data (written by DT) is stored in "share". This option also disable
 installation.
+
+### `BUILD_TESTING` (default: `OFF`)
+
+Enable this option to build the column header regression test with Qt Test.
+From the configured build directory, run:
+
+    cmake --build . --target column_header_test --config Release
+    ctest -C Release --output-on-failure
+
+The test runs offscreen using private settings and the repository's game data.

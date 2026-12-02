@@ -1221,17 +1221,7 @@ void MainWindow::print_gridview() {
     //it may be possible to avoid this by using the opengl libs and accessing the frame buffer
 
     //calculate the width
-    int first_col_width = s->columnWidth(0);
-    w = first_col_width;
-    w += (this->width() - s->width());
-    foreach(ViewColumnSet *vcs, m_view_manager->get_active_view()->sets()){
-        foreach(ViewColumn *vc, vcs->columns()){
-            if(vc->type() != CT_SPACER)
-                w += actual_cell_size;
-            else
-                w += DEFAULT_SPACER_WIDTH;
-        }
-    }
+    w = s->get_header()->length() + (this->width() - s->width());
     w += 2;
 
     //calculate the height
