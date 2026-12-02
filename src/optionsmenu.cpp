@@ -54,6 +54,13 @@ OptionsMenu::OptionsMenu(QWidget *parent)
     ui->cb_style->addItem(tr("Default"));
     ui->cb_style->addItems(QStyleFactory::keys());
 
+    ui->cb_header_angle->setItemData(0, 90);
+    ui->cb_header_angle->setItemData(1, 45);
+    connect(ui->cb_header_angle, QOverload<int>::of(&QComboBox::currentIndexChanged),
+            this, [this](int index) {
+        ui->cb_header_text_direction->setEnabled(ui->cb_header_angle->itemData(index).toInt() == 90);
+    });
+
     auto add_color_row = [this](QFormLayout *layout, const QString &title, const QString &tooltip, const QString &settings, const QColor &default_color) {
         auto label = new QLabel(title);
         label->setStatusTip(tooltip);
@@ -269,6 +276,8 @@ void OptionsMenu::read_settings() {
     ui->sb_cell_padding->setValue(s->value("cell_padding", 0).toInt());
     ui->cb_shade_column_headers->setChecked(s->value("shade_column_headers", true).toBool());
     ui->cb_shade_cells->setChecked(s->value("shade_cells", true).toBool());
+    idx = ui->cb_header_angle->findData(s->value("header_angle", 90).toInt());
+    ui->cb_header_angle->setCurrentIndex(qMax(0, idx));
     ui->cb_header_text_direction->setChecked(s->value("header_text_bottom", false).toBool());
 
     QFont temp = s->value("font", QFont(DefaultFonts::getRowFontName(), DefaultFonts::getRowFontSize())).value<QFont>();
@@ -440,6 +449,7 @@ void OptionsMenu::write_settings() {
         s->setValue("cell_padding", ui->sb_cell_padding->value());
         s->setValue("shade_column_headers", ui->cb_shade_column_headers->isChecked());
         s->setValue("shade_cells", ui->cb_shade_cells->isChecked());
+        s->setValue("header_angle", ui->cb_header_angle->currentData().toInt());
         s->setValue("header_text_bottom", ui->cb_header_text_direction->isChecked());
         s->setValue("font", m_row_font.first);
         s->setValue("header_font", m_col_header_font.first);
@@ -607,6 +617,7 @@ void OptionsMenu::restore_defaults() {
     ui->cb_check_for_updates_on_startup->setChecked(true);
     ui->cb_alert_on_lost_connection->setChecked(true);
     ui->cb_labor_cheats->setChecked(false);
+    ui->cb_header_angle->setCurrentIndex(ui->cb_header_angle->findData(90));
     ui->cb_header_text_direction->setChecked(false);
     ui->cb_curse_highlight->setChecked(false);
     ui->cb_happiness_icons->setChecked(false);

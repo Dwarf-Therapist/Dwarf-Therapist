@@ -772,6 +772,37 @@
           </widget>
          </item>
          <item row="3" column="0">
+          <layout class="QHBoxLayout" name="headerAngleLayout">
+           <item>
+            <widget class="QLabel" name="lbl_header_angle">
+             <property name="text">
+              <string>Column Header Angle</string>
+             </property>
+             <property name="buddy">
+              <cstring>cb_header_angle</cstring>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="cb_header_angle">
+             <property name="toolTip">
+              <string>Diagonal labels slope down to the columns they describe.</string>
+             </property>
+             <item>
+              <property name="text">
+               <string>Vertical (90°)</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Diagonal (45°)</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item row="3" column="1">
           <widget class="QCheckBox" name="cb_header_text_direction">
            <property name="sizePolicy">
             <sizepolicy hsizetype="Minimum" vsizetype="Fixed">

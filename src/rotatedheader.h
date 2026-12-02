@@ -24,6 +24,7 @@ THE SOFTWARE.
 #define ROTATED_HEADER_H
 
 #include <QHeaderView>
+#include <QTimer>
 #include "dwarfmodelproxy.h"
 
 class RotatedHeader : public QHeaderView {
@@ -33,18 +34,21 @@ public:
     void paintSection(QPainter *p, const QRect &rect, int idx) const;
 
     void column_hover(int col);
-    void set_last_sorted_idx(int idx){m_last_sorted_idx = idx;}
+    void set_last_sorted_idx(int idx);
 
-    QSize sizeHint() const;
+    QSize sizeHint() const override;
+    void setModel(QAbstractItemModel *model) override;
     public slots:
         void read_settings();
         void resizeSection(int logicalIndex, int size );
-        void set_header_height(QString max_title);
         void set_index_as_spacer(int idx);
         void clear_spacers();
         void contextMenuEvent(QContextMenuEvent *);
 
 protected:
+    void paintEvent(QPaintEvent *event) override;
+    bool viewportEvent(QEvent *event) override;
+    QSize sectionSizeFromContents(int logicalIndex) const override;
     void leaveEvent(QEvent *e);
     void mouseMoveEvent(QMouseEvent *e);
     void mousePressEvent(QMouseEvent *e);
@@ -54,14 +58,21 @@ signals:
     void sort(int, DwarfModelProxy::DWARF_SORT_ROLE, Qt::SortOrder);
 
 private:
+    void update_header_geometry();
+    void paint_diagonal_section(QPainter &p, int idx, int x, int width) const;
+    int diagonal_shift(int y) const;
     QPoint m_p;
     QList<int> m_spacer_indexes;
     bool m_shade_column_headers;
     bool m_header_text_bottom;
+    bool m_diagonal;
     QFont m_font;
     int m_hovered_column;
     int m_last_sorted_idx; //tracks the last sorted column from the user. internal column sorting (global sort) can't be shown as the column is hidden
     int m_preferred_height;
+    QTimer m_geometry_timer;
+    QMetaObject::Connection m_header_data_connection;
+    QMetaObject::Connection m_model_reset_connection;
 
     private slots:
         //! called by a sorting context menu action

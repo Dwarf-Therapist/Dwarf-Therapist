@@ -150,7 +150,6 @@ void DwarfModel::draw_headers(){
     setHorizontalHeaderItem(0, name_col);
     emit clear_spacers();
 
-    QString max_title = "";
     foreach(ViewColumnSet *set, m_gridview->sets()) {
         /*QStandardItem *set_header = new QStandardItem(set->name());
         set_header->setData(set->bg_color(), Qt::BackgroundColorRole);
@@ -166,9 +165,6 @@ void DwarfModel::draw_headers(){
                             .arg(col->count(),2,10,QChar('0'))
                             .arg(col->title()).trimmed();
             }
-
-            if(h_name.length() > max_title.length())
-                max_title = h_name;
 
             QStandardItem *header = new QStandardItem(h_name);
             header->setToolTip(build_col_tooltip(col));
@@ -188,7 +184,6 @@ void DwarfModel::draw_headers(){
             }
         }
     }
-    emit preferred_header_height(max_title);
 }
 
 QString DwarfModel::build_col_tooltip(ViewColumn *col){

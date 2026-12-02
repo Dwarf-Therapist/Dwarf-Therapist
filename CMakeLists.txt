@@ -206,6 +206,13 @@ add_executable(DwarfTherapist WIN32 MACOSX_BUNDLE
     resources.qrc
     ${SOURCES})
 target_link_libraries(DwarfTherapist Qt5::Core Qt5::Gui Qt5::Widgets Qt5::Qml Qt5::Network Qt5::Concurrent ${LIBS})
+
+option(BUILD_TESTING "Build the Qt widget regression tests" OFF)
+if(BUILD_TESTING)
+    enable_testing()
+    include(tests/header_test.cmake)
+endif()
+
 if(UNIX)
     if(APPLE)
         set_target_properties(DwarfTherapist PROPERTIES
