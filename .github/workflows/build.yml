@@ -15,7 +15,8 @@ jobs:
             qt_version: 5.15.2
             qt_host: linux
             cxxflags: '-Wall -Wextra -Werror=all'
-          - os: windows-latest
+          # windows-latest no longer ships Visual Studio 2022, which the generator below needs
+          - os: windows-2022
             qt_version: 5.15.2
             qt_host: windows
             qt_arch: win64_msvc2019_64
@@ -42,7 +43,8 @@ jobs:
         run: cmake --build ${{github.workspace}}/build --config Release
       - name: Download Manual
         if: startsWith(github.ref, 'refs/tags/')
-        run: curl 'https://github.com/Dwarf-Therapist/Manual/releases/download/v23.2beta/Dwarf.Therapist.Manual.zip' -L -o manual.zip && unzip manual.zip
+        run: curl 'https://github.com/Dwarf-Therapist/Manual/releases/download/v23.2beta/Dwarf.Therapist.Manual.zip' -L -o manual.zip && cmake -E tar xf manual.zip
+        shell: bash
       - name: Create package
         if: startsWith(github.ref, 'refs/tags/')
         run: ./.github/scripts/${{runner.os}}/package.sh
